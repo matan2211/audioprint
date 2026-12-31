@@ -2,7 +2,7 @@ import numpy as np
 import hashlib
 from scipy.ndimage import maximum_filter
 
-def find_peaks (spectrogram_db: np.ndarray, neighborhood_size: tuple[int, int] = (20,10), min_amplitude_db: float = -40.0,
+def find_peaks (spectrogram_db: np.ndarray, neighborhood_size: tuple[int, int] = (20,10), min_amplitude_db: float = -60.0,
 )-> list [tuple[int, int]]:
     "find local maxima (peaks) in a dB_scaled spectrogram .  returns a list of (freq_idx, time_idx) tuples sorted by timee"
     local_max = maximum_filter(spectrogram_db, size=neighborhood_size)
